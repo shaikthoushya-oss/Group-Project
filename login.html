@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | LeadAI</title>
+
+<link rel="stylesheet" href="css/login.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+    /* ===============================
+   LOGIN PAGE - LeadAI
+================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6C63FF,#4F46E5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    height:650px;
+    background:#fff;
+    display:flex;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* Left Side */
+
+.left{
+    width:50%;
+    background:linear-gradient(135deg,#6C63FF,#3B82F6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.left img{
+    width:90%;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* Right Side */
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.login-box{
+    width:100%;
+    max-width:400px;
+}
+
+.login-box h1{
+    font-size:35px;
+    color:#333;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    color:#777;
+    margin-bottom:30px;
+}
+
+/* Input */
+
+.input-box{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#777;
+}
+
+.input-box input{
+    width:100%;
+    padding:15px 15px 15px 50px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+.input-box input:focus{
+    border-color:#6C63FF;
+}
+
+/* Remember */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#6C63FF;
+    font-weight:600;
+}
+
+/* Login Button */
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#6C63FF;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4F46E5;
+    transform:translateY(-3px);
+}
+
+/* OR */
+
+.or{
+    text-align:center;
+    margin:25px 0;
+    position:relative;
+}
+
+.or span{
+    background:#fff;
+    padding:0 15px;
+    color:#777;
+}
+
+.or::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+    width:100%;
+    height:1px;
+    background:#ddd;
+    z-index:-1;
+}
+
+/* Google Button */
+
+.google{
+    background:#fff;
+    color:#333;
+    border:2px solid #ddd;
+    margin-bottom:20px;
+}
+
+.google:hover{
+    background:#f8f8f8;
+}
+
+.google i{
+    margin-right:10px;
+    color:#EA4335;
+}
+
+/* Signup */
+
+.login-box p:last-child{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-box p:last-child a{
+    color:#6C63FF;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+flex-direction:column;
+height:auto;
+}
+
+.left,
+.right{
+width:100%;
+}
+
+.left{
+padding:30px;
+}
+
+.left img{
+width:70%;
+}
+
+.right{
+padding:30px;
+}
+
+}
+
+@media(max-width:500px){
+
+.login-box h1{
+font-size:28px;
+}
+
+.input-box input{
+padding:14px 14px 14px 45px;
+}
+
+button{
+padding:14px;
+}
+
+.options{
+flex-direction:column;
+gap:10px;
+align-items:flex-start;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<img src="images/login.png" alt="Login">
+
+</div>
+
+<div class="right">
+
+<div class="login-box">
+
+<h1>Welcome Back 👋</h1>
+
+<p>Login to your LeadAI account</p>
+
+<form id="loginForm">
+
+<div class="input-box">
+
+<i class="fa fa-envelope"></i>
+
+<input type="email"
+id="email"
+placeholder="Email Address"
+required>
+
+</div>
+
+<div class="input-box">
+
+<i class="fa fa-lock"></i>
+
+<input type="password"
+id="password"
+placeholder="Password"
+required>
+
+</div>
+
+<div class="options">
+
+<label>
+
+<input type="checkbox">
+
+Remember Me
+
+</label>
+
+<a href="#">Forgot Password?</a>
+
+</div>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<div class="or">
+
+<span>OR</span>
+
+</div>
+
+<button class="google">
+
+<i class="fab fa-google"></i>
+
+Continue with Google
+
+</button>
+
+<p>
+
+Don't have an account?
+
+<a href="signup.html">
+
+Sign Up
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+    const loginForm = document.getElementById("loginForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    loginForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        let emailValue = email.value.trim();
+        let passwordValue = password.value.trim();
+
+        // Email Empty
+        if (emailValue === "") {
+            alert("Please enter your email.");
+            email.focus();
+            return;
+        }
+
+        // Email Validation
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if (!emailValue.match(emailPattern)) {
+            alert("Please enter a valid email address.");
+            email.focus();
+            return;
+        }
+
+        // Password Empty
+        if (passwordValue === "") {
+            alert("Please enter your password.");
+            password.focus();
+            return;
+        }
+
+        // Password Length
+        if (passwordValue.length < 6) {
+            alert("Password must contain at least 6 characters.");
+            password.focus();
+            return;
+        }
+
+        // Check LocalStorage
+        const savedEmail = localStorage.getItem("email");
+        const savedPassword = localStorage.getItem("password");
+
+        if (
+            emailValue === savedEmail &&
+            passwordValue === savedPassword
+        ) {
+            localStorage.setItem("isLoggedIn", "true");
+            alert("Login Successful!");
+            window.location.href = "dashboard.html";
+        } else {
+            alert("Invalid Email or Password!");
+        }
+
+    });
+
+    // Enter Key Support
+    document.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            loginForm.requestSubmit();
+        }
+    });
+
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LeadAI Dashboard</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/dashboard.css">
+<script src="js/dashboard.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fb;
+display:flex;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+
+width:260px;
+
+height:100vh;
+
+background:#6C63FF;
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+padding:30px 20px;
+
+color:white;
+
+overflow:auto;
+
+}
+
+.logo{
+
+text-align:center;
+
+margin-bottom:40px;
+
+}
+
+.logo h2{
+
+font-size:28px;
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+}
+
+.sidebar ul li{
+
+margin:18px 0;
+
+}
+
+.sidebar ul li a{
+
+color:white;
+
+text-decoration:none;
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:14px;
+
+border-radius:10px;
+
+transition:.3s;
+
+}
+
+.sidebar ul li a:hover{
+
+background:white;
+
+color:#6C63FF;
+
+}
+
+.logout{
+
+margin-top:40px;
+
+}
+
+/* ================= Main ================= */
+
+.main{
+
+margin-left:260px;
+
+width:calc(100% - 260px);
+
+padding:30px;
+
+}
+
+/* ================= Navbar ================= */
+
+.navbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:30px;
+
+}
+
+.search{
+
+background:white;
+
+padding:12px 18px;
+
+border-radius:10px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+width:320px;
+
+display:flex;
+
+align-items:center;
+
+}
+
+.search input{
+
+border:none;
+
+outline:none;
+
+width:100%;
+
+margin-left:10px;
+
+font-size:15px;
+
+}
+
+.profile{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.profile img{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+}
+
+/* ================= Welcome ================= */
+
+.welcome{
+
+background:linear-gradient(135deg,#6C63FF,#3B82F6);
+
+padding:35px;
+
+border-radius:20px;
+
+color:white;
+
+margin-bottom:30px;
+
+}
+
+.welcome h1{
+
+font-size:32px;
+
+margin-bottom:10px;
+
+}
+
+.welcome p{
+
+font-size:15px;
+
+}
+
+/* ================= Cards ================= */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+margin-bottom:35px;
+
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card i{
+
+font-size:35px;
+
+color:#6C63FF;
+
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+font-size:30px;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+color:#777;
+
+}
+
+/* ================= Table ================= */
+
+.table-box{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+table th{
+
+background:#6C63FF;
+
+color:white;
+
+padding:15px;
+
+}
+
+table td{
+
+padding:15px;
+
+text-align:center;
+
+border-bottom:1px solid #ddd;
+
+}
+
+.status{
+
+padding:6px 15px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+.hot{
+
+background:#d4edda;
+
+color:green;
+
+}
+
+.medium{
+
+background:#fff3cd;
+
+color:#856404;
+
+}
+
+.low{
+
+background:#f8d7da;
+
+color:red;
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+
+width:80px;
+
+}
+
+.sidebar h2{
+
+display:none;
+
+}
+
+.sidebar a span{
+
+display:none;
+
+}
+
+.main{
+
+margin-left:80px;
+
+width:calc(100% - 80px);
+
+}
+
+.search{
+
+width:180px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h2>LeadAI</h2>
+
+</div>
+
+<ul>
+
+<li><a href="#"><i class="fa fa-home"></i><span>Dashboard</span></a></li>
+
+<li><a href="#"><i class="fa fa-users"></i><span>Leads</span></a></li>
+
+<li><a href="#"><i class="fa fa-chart-line"></i><span>Analytics</span></a></li>
+
+<li><a href="#"><i class="fa fa-file"></i><span>Reports</span></a></li>
+
+<li><a href="#"><i class="fa fa-robot"></i><span>AI Score</span></a></li>
+
+<li><a href="#"><i class="fa fa-user"></i><span>Profile</span></a></li>
+
+<li class="logout">
+
+<a href="login.html">
+
+<i class="fa fa-right-from-bracket"></i>
+
+<span>Logout</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="navbar">
+
+<div class="search">
+
+<i class="fa fa-search"></i>
+
+<input
+type="text"
+placeholder="Search Leads...">
+
+</div>
+
+<div class="profile">
+
+<h3>Welcome, Admin</h3>
+
+<img src="https://i.pravatar.cc/100" alt="profile">
+
+</div>
+
+</div>
+
+<!-- Welcome -->
+
+<div class="welcome">
+
+<h1>👋 Welcome Back!</h1>
+
+<p>
+
+AI Powered Lead Generation Dashboard
+
+</p>
+
+</div>
+
+<!-- Cards -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa fa-users"></i>
+
+<h2>1250</h2>
+
+<p>Total Leads</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-user-check"></i>
+
+<h2>850</h2>
+
+<p>Qualified Leads</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-chart-line"></i>
+
+<h2>73%</h2>
+
+<p>Conversion Rate</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-dollar-sign"></i>
+
+<h2>$25K</h2>
+
+<p>Revenue</p>
+
+</div>
+
+</div>
+
+<!-- Recent Leads -->
+
+<div class="table-box">
+
+<h2>
+
+Recent Leads
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Company</th>
+
+<th>AI Score</th>
+
+<th>Status</th>
+
+</tr>
+
+<tr>
+
+<td>John</td>
+
+<td>john@gmail.com</td>
+
+<td>Microsoft</td>
+
+<td>95%</td>
+
+<td><span class="status hot">Hot</span></td>
+
+</tr>
+
+<tr>
+
+<td>Sarah</td>
+
+<td>sarah@gmail.com</td>
+
+<td>Google</td>
+
+<td>82%</td>
+
+<td><span class="status medium">Medium</span></td>
+
+</tr>
+
+<tr>
+
+<td>David</td>
+
+<td>david@gmail.com</td>
+
+<td>Amazon</td>
+
+<td>60%</td>
+
+<td><span class="status low">Low</span></td>
+
+</tr>
+        <tr>
+
+            <td>Emma</td>
+
+            <td>emma@gmail.com</td>
+
+            <td>Tesla</td>
+
+            <td>91%</td>
+
+            <td><span class="status hot">Hot</span></td>
+
+        </tr>
+
+        <tr>
+
+            <td>Alex</td>
+
+            <td>alex@gmail.com</td>
+
+            <td>IBM</td>
+
+            <td>74%</td>
+
+            <td><span class="status medium">Medium</span></td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+<br><br>
+
+<!-- ================= AI Analytics ================= -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <i class="fa-solid fa-brain"></i>
+
+        <h2>96%</h2>
+
+        <p>AI Prediction Accuracy</p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        <h2>420</h2>
+
+        <p>New Leads Today</p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-envelope-open-text"></i>
+
+        <h2>180</h2>
+
+        <p>Emails Sent</p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-user-plus"></i>
+
+        <h2>78</h2>
+
+        <p>Converted Leads</p>
+
+    </div>
+
+</div>
+
+<!-- ================= AI Recommendation ================= -->
+
+<div class="table-box">
+
+<h2>
+
+🤖 AI Recommendation
+
+</h2>
+
+<br>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+
+<div class="card">
+
+<i class="fa-solid fa-fire"></i>
+
+<h3 style="margin:15px 0;">High Priority</h3>
+
+<p>
+
+John from Microsoft has a 95% chance of becoming a customer.
+
+Contact immediately.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<h3 style="margin:15px 0;">Suggestion</h3>
+
+<p>
+
+Send promotional emails to medium-score leads
+to improve conversion.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h3 style="margin:15px 0;">Best Campaign</h3>
+
+<p>
+
+LinkedIn campaign generated the highest
+quality leads this week.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= Recent Activities ================= -->
+
+<div class="table-box">
+
+<h2>
+
+📅 Recent Activities
+
+</h2>
+
+<br>
+
+<ul style="list-style:none;line-height:40px;">
+
+<li>✅ John converted into Premium Customer.</li>
+
+<li>📧 150 marketing emails sent successfully.</li>
+
+<li>🤖 AI scored 35 new leads today.</li>
+
+<li>📈 Conversion rate increased by 12%.</li>
+
+<li>👤 New Sales Executive joined the team.</li>
+
+</ul>
+
+</div>
+
+<br><br>
+
+<!-- ================= Notifications ================= -->
+
+<div class="table-box">
+
+<h2>
+
+🔔 Notifications
+
+</h2>
+
+<br>
+
+<div style="display:flex;flex-direction:column;gap:15px;">
+
+<div style="padding:15px;background:#E8F5E9;border-left:5px solid green;border-radius:10px;">
+
+✔ New Hot Lead Assigned to You
+
+</div>
+
+<div style="padding:15px;background:#FFF8E1;border-left:5px solid orange;border-radius:10px;">
+
+⚠ Weekly Sales Meeting Tomorrow
+
+</div>
+
+<div style="padding:15px;background:#E3F2FD;border-left:5px solid blue;border-radius:10px;">
+
+📢 AI Generated Weekly Report Ready
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= Add Lead ================= -->
+
+<div class="table-box">
+
+<h2>
+
+➕ Add New Lead
+
+</h2>
+
+<br>
+
+<form id="leadForm">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+
+<input
+type="text"
+placeholder="Lead Name"
+required
+style="padding:15px;border:1px solid #ddd;border-radius:10px;">
+
+<input
+type="email"
+placeholder="Email"
+required
+style="padding:15px;border:1px solid #ddd;border-radius:10px;">
+
+<input
+type="text"
+placeholder="Company"
+required
+style="padding:15px;border:1px solid #ddd;border-radius:10px;">
+
+<select
+style="padding:15px;border:1px solid #ddd;border-radius:10px;">
+
+<option>Hot</option>
+
+<option>Medium</option>
+
+<option>Low</option>
+
+</select>
+
+</div>
+
+<br>
+
+<button
+
+style="padding:15px 30px;
+background:#6C63FF;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;">
+
+Add Lead
+
+</button>
+
+</form>
+
+</div>
+<br><br>
+
+<!-- ================= SALES ANALYTICS ================= -->
+
+<div class="table-box">
+
+<h2>📈 Sales Analytics</h2>
+
+<br>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;">
+
+<div class="card">
+
+<h3 style="margin-bottom:20px;">Monthly Leads</h3>
+
+<div style="display:flex;align-items:flex-end;height:220px;gap:15px;">
+
+<div style="width:40px;height:90px;background:#6C63FF;border-radius:8px;"></div>
+
+<div style="width:40px;height:120px;background:#3B82F6;border-radius:8px;"></div>
+
+<div style="width:40px;height:160px;background:#6C63FF;border-radius:8px;"></div>
+
+<div style="width:40px;height:140px;background:#3B82F6;border-radius:8px;"></div>
+
+<div style="width:40px;height:200px;background:#6C63FF;border-radius:8px;"></div>
+
+<div style="width:40px;height:180px;background:#3B82F6;border-radius:8px;"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3 style="margin-bottom:20px;">Lead Sources</h3>
+
+<table>
+
+<tr>
+
+<th>Source</th>
+
+<th>Leads</th>
+
+</tr>
+
+<tr>
+
+<td>LinkedIn</td>
+
+<td>540</td>
+
+</tr>
+
+<tr>
+
+<td>Facebook</td>
+
+<td>320</td>
+
+</tr>
+
+<tr>
+
+<td>Instagram</td>
+
+<td>275</td>
+
+</tr>
+
+<tr>
+
+<td>Website</td>
+
+<td>690</td>
+
+</tr>
+
+<tr>
+
+<td>Referral</td>
+
+<td>180</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= PROFILE CARD ================= -->
+
+<div class="table-box">
+
+<h2>👤 Admin Profile</h2>
+
+<br>
+
+<div style="display:flex;align-items:center;gap:30px;flex-wrap:wrap;">
+
+<img
+src="https://i.pravatar.cc/150"
+style="width:130px;height:130px;border-radius:50%;border:5px solid #6C63FF;">
+
+<div>
+
+<h2>Admin User</h2>
+
+<p>Email : admin@leadai.com</p>
+
+<p>Role : Super Admin</p>
+
+<p>Department : Sales Management</p>
+
+<p>Experience : 5 Years</p>
+
+<button
+style="margin-top:15px;
+padding:12px 25px;
+background:#6C63FF;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;">
+
+Edit Profile
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= SETTINGS ================= -->
+
+<div class="table-box">
+
+<h2>⚙ Dashboard Settings</h2>
+
+<br>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+
+<div class="card">
+
+<h3>Theme</h3>
+
+<br>
+
+<select
+style="width:100%;padding:12px;border-radius:10px;">
+
+<option>Light Mode</option>
+
+<option>Dark Mode</option>
+
+</select>
+
+</div>
+
+<div class="card">
+
+<h3>Language</h3>
+
+<br>
+
+<select
+style="width:100%;padding:12px;border-radius:10px;">
+
+<option>English</option>
+
+<option>Telugu</option>
+
+<option>Hindi</option>
+
+</select>
+
+</div>
+
+<div class="card">
+
+<h3>Email Notification</h3>
+
+<br>
+
+<label>
+
+<input type="checkbox" checked>
+
+ Enable Notifications
+
+</label>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= AI CHAT ASSISTANT ================= -->
+
+<div class="table-box">
+
+<h2>🤖 AI Assistant</h2>
+
+<br>
+
+<div style="background:#F4F6FF;
+padding:25px;
+border-radius:15px;">
+
+<p>
+
+<b>LeadAI Assistant:</b>
+
+Hello Admin 👋
+
+How can I help you today?
+
+</p>
+
+<br>
+
+<input
+
+type="text"
+
+placeholder="Ask AI something..."
+
+style="width:100%;
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;">
+
+<br><br>
+
+<button
+
+style="padding:12px 30px;
+background:#6C63FF;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;">
+
+Send
+
+</button>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-download"></i>
+
+<h3>Export Report</h3>
+
+<p>Download Monthly Report</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-envelope"></i>
+
+<h3>Email Campaign</h3>
+
+<p>Send Marketing Emails</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-calendar"></i>
+
+<h3>Schedule Meeting</h3>
+
+<p>Book Client Meetings</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<h3>Cloud Backup</h3>
+
+<p>Backup Customer Database</p>
+
+</div>
+
+</div>
